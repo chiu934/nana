@@ -1,0 +1,16 @@
+:root{ --bg:#0b0b0c; --fg:#f5f5f7; --muted:#a0a0aa; }
+*{ box-sizing: border-box; }
+body{ margin:0; background:var(--bg); color:var(--fg); font:14px/1.5 ui-sans-serif, system-ui; }
+header{ display:flex; align-items:center; justify-content:space-between; padding:10px 12px; border-bottom:1px solid #222; }
+main#log{ height: calc(100vh - 160px); overflow:auto; padding:12px; }
+.msg{ max-width: 900px; margin:10px auto; padding:12px; border-radius:12px; white-space:pre-wrap; }
+.msg.user{ background:#15151a; }
+.msg.bot{ background:#101014; }
+footer{ position:fixed; inset:auto 0 0 0; display:flex; gap:8px; padding:10px; border-top:1px solid #222; background:var(--bg); }
+#box{ flex:1; resize:vertical; background:#121216; color:var(--fg); border-radius:10px; padding:10px; border:1px solid #2a2a2e; }
+#send, #gear, dialog button{ background:#2b72ff; color:#fff; border:0; padding:8px 12px; border-radius:10px; cursor:pointer; }
+#gear{ background:#333; }
+dialog{ border:1px solid #333; border-radius:12px; padding:16px; background:#0f0f12; color:var(--fg); }
+dialog .row{ display:flex; gap:8px; justify-content:flex-end; margin-top:10px; }
+label{ display:block; margin:8px 0; }
+input, textarea{ background:#121216; color:#fff; border:1px solid #2a2a2e; padding:6px 8px; border-radius:8px; width:100%; }

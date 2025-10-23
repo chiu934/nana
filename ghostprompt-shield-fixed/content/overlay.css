@@ -1,0 +1,8 @@
+.gpshield-banner{
+  position: fixed; left: 0; top: 0; z-index: 2147483647;
+  background: rgba(0,0,0,.85); color: #fff; font: 14px/1.4 system-ui;
+  padding: 8px 12px; border-bottom-right-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,.4);
+}
+.gpshield-banner button{
+  margin-left: 12px; padding: 6px 10px; border:0; border-radius:8px; cursor:pointer;
+}

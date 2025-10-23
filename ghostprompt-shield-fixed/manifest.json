@@ -1,0 +1,62 @@
+{
+  "manifest_version": 3,
+  "name": "GhostPrompt Shield (No-Server Chat)",
+  "description": "Blocks ChatGPT/Perplexity/DeepSeek network calls and replaces with a local-only chat panel. Your prompts never leave your device.",
+  "version": "0.1.0",
+  "icons": {
+    "16": "assets/icon16.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
+  "permissions": [
+    "declarativeNetRequest",
+    "declarativeNetRequestFeedback",
+    "storage",
+    "activeTab",
+    "scripting",
+    "downloads"
+  ],
+  "host_permissions": [
+    "*://chat.openai.com/*",
+    "*://api.openai.com/*",
+    "*://labs.openai.com/*",
+    "*://www.perplexity.ai/*",
+    "*://api.perplexity.ai/*",
+    "*://www.deepseek.com/*",
+    "*://api.deepseek.com/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ghost_rules",
+        "enabled": true,
+        "path": "rules/dnr_rules.json"
+      }
+    ]
+  },
+  "background": {
+    "service_worker": "bg/service_worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "GhostPrompt Shield",
+    "default_popup": "panel/panel.html"
+  },
+  "options_page": "options/options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "*://chat.openai.com/*",
+        "*://www.perplexity.ai/*",
+        "*://www.deepseek.com/*"
+      ],
+      "js": [
+        "content/guard.js"
+      ],
+      "css": [
+        "content/overlay.css"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}
